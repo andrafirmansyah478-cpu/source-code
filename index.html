@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rasa Nusantara — Resep Makanan Khas Jawa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>🍽️ Rasa Nusantara</h1>
+    <p class="subtitle">Kumpulan resep tradisional — Jawa Barat, Jawa Tengah, Jawa Timur</p>
+  </header>
+
+  <nav class="region-nav">
+    <button class="region-btn" onclick="tampilkanResep('Jawa Barat')">Jawa Barat</button>
+    <button class="region-btn" onclick="tampilkanResep('Jawa Tengah')">Jawa Tengah</button>
+    <button class="region-btn" onclick="tampilkanResep('Jawa Timur')">Jawa Timur</button>
+  </nav>
+
+  <main class="container">
+    <section id="daftar-resep" class="grid-list">
+      <div class="info-box">
+        <h2>Selamat datang!</h2>
+        <p>Pilih salah satu daerah di atas untuk melihat daftar resep</p>
+      </div>
+    </section>
+
+    <aside id="detail-resep" class="detail-panel hidden" aria-live="polite"></aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Rasa Nusantara — Dibuat dengan cinta untuk kuliner Nusantara</p>
+  </footer>
+
+<script>
+
+const dataResep = {
+  "Jawa Barat": [
+    {
+      nama: "Nasi Liwet",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.Nu8beoaZjdp3CQrimCEgdQHaEK?pid=Api&P=0&h=180",
+      bahan: ["3 Gelas beras","3 Gelas santan encer","2 Batang serai (memarkan)","2 Lembar daun salam","2 Siung bawang putih (iris)","Garam secukupnya"],
+      langkah: ["Tumis bawang putih hingga harum.","Masukkan beras, serai, daun salam, dan garam.","Tuang santan, masak hingga meresap.","Kukus hingga matang. Sajikan dengan ikan asin dan sambal."]
+    },
+    {
+      nama: "Lotek",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.0-2TckwHIZ6k4csf_9t1RAHaEK?pid=Api&P=0&h=180",
+      bahan: ["Kangkung","Tauge","Kol","Kacang panjang rebus","3 sdm kacang tanah goreng","1 siung bawang putih","3 cabai rawit","Gula merah","Garam","Kencur","Air asam"],
+      langkah: ["Haluskan bahan bumbu (kacang, cabai, bawang, kencur, gula, garam, asam).","Campur sayuran rebus dengan bumbu, aduk rata."]
+    },
+    {
+      nama: "Karedok",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.MoxR0bayl26Z-BzdySCVUgHaE8?pid=Api&P=0&h=180",
+      bahan: ["Timun","Kol","Tauge","Kacang panjang","Terong mentah","Kemangi","3 sdm kacang tanah goreng","1 siung bawang putih","2 cabai","Kencur","Gula merah","Air asam"],
+      langkah: ["Haluskan semua bumbu.","Campurkan sayur mentah, aduk hingga rata."]
+    },
+    {
+      nama: "Seblak",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.I3DW0euwslp5kQgtxGqD2QHaEK?pid=Api&P=0&h=180",
+      bahan: ["1 genggam kerupuk mentah","1 butir telur","Bakso/sosis/ceker (opsional)","Bumbu halus: cabai rawit, bawang putih, kencur"],
+      langkah: ["Rendam kerupuk dalam air panas hingga lunak.","Tumis bumbu halus, masukkan telur, dan kerupuknya.","Tambahkan air, garam, penyedap.","Masak hingga bumbu meresap."]
+    },
+    {
+      nama: "Batagor",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.1FJibtYdSa9pjc75AgcKwgHaE5?pid=Api&P=0&h=180",
+      bahan: ["Tahu putih","Ikan tenggiri giling","Tepung sagu","Bumbu kacang (kacang, gula, cabai, kecap)"],
+      langkah: ["Campur ikan dan tepung, isi ke tahu.","Goreng hingga kecokelatan.","Sajikan dengan saus kacang."]
+    },
+    {
+      nama: "Siomay Bandung",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.DJeq9VnoaRJaToklM28GngHaE8?pid=Api&P=0&h=180",
+      bahan: ["Ikan tenggiri","Tepung tapioka","Tahu","Kol","Kentang","Telur","Bumbu kacang"],
+      langkah: ["Campur ikan dan tapioka, bentuk dan isi tahu.","Kukus semua bahan hingga matang.","Sajikan dengan bumbu kacang."]
+    },
+    {
+      nama: "Surabi Bandung",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.-GkTW_jgu9gy41DGG-4maQHaEc?pid=Api&P=0&h=180",
+      bahan: ["Tepung beras","Santan","Garam","Kinca (gula merah + santan)"],
+      langkah: ["Campur adonan, diamkan.","Masak dalam cetakan kecil hingga matang.","Sajikan dengan kinca."]
+    },
+    {
+      nama: "Combro",
+      gambar: "https://tse2.mm.bing.net/th/id/OIP.oJUHDrPF_3DdOp0OWe_YagHaDt?pid=Api&P=0&h=180",
+      bahan: ["Singkong parut","Oncom","Bawang putih","Cabai","Garam"],
+      langkah: ["Tumis oncom dengan bumbu hingga kering.","Isi adonan singkong dengan tumisan.","Bentuk dan goreng hingga kecokelatan."]
+    },
+    {
+      nama: "Misro",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.CBznV6ZgHe_EY0LQTki-UgHaEK?pid=Api&P=0&h=180",
+      bahan: ["Singkong parut","Gula merah sisir"],
+      langkah: ["Bentuk adonan singkong isi gula merah.","Goreng hingga matang."]
+    },
+    {
+      nama: "Tahu Sumedang",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.mTCUau4nnokjyZmRQs5NvAHaEK?pid=Api&P=0&h=180",
+      bahan: ["Tahu khas Sumedang","Minyak goreng"],
+      langkah: ["Goreng tahu dalam minyak banyak hingga garing luar lembut dalam."]
+    },
+    {
+      nama: "Peuyeum Bandung",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.8QdHsomKDu8V-raKvm4LFgHaEc?pid=Api&P=0&h=180",
+      bahan: ["Singkong","Ragi tape"],
+      langkah: ["Kukus singkong, dinginkan.","Taburi ragi, simpan tertutup 2-3 hari hingga jadi tape."]
+    },
+    {
+      nama: "Empal Gentong Cirebon",
+      gambar: "https://tse2.mm.bing.net/th/id/OIP.13xP2bPbaEyI4vW0-Wfa_AHaE7?pid=Api&P=0&h=180",
+      bahan: ["Daging sapi","Santan","Bumbu halus (bawang, ketumbar, kunyit)"],
+      langkah: ["Tumis bumbu hingga harum.","Masak daging + santan hingga empuk dan bumbunya meresap."]
+    },
+    {
+      nama: "Doclang",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.uvsZ2QewezDpSTD01ZwXvgAAAA?pid=Api&P=0&h=180",
+      bahan: ["Lontong","Kentang rebus","Tahu goreng","Telur","Bumbu kacang"],
+      langkah: ["Potong bahan, siram bumbu kacang yang telah dihaluskan."]
+    },
+    {
+      nama: "Serabi Oncom",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.T0cXDZBL1Mu3W53LtFIgzwHaEK?pid=Api&P=0&h=180",
+      bahan: ["Adonan serabi","Oncom","Daun bawang","Garam"],
+      langkah: ["Masak serabi di cetakan, tambahkan topping oncom, masak hingga matang."]
+    }
+  ],
+
+  "Jawa Tengah": [
+    {
+      nama: "Gudeg Jogja",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.GsADabvK9glp8AzraqeMaAHaE8?pid=Api&P=0&h=180",
+      bahan: ["Nangka muda","Santan","Gula merah","Telur rebus","Bumbu halus"],
+      langkah: ["Tumis bumbu halus.","Masukkan nangka, gula, daun salam.","Tuang santan, masak hingga empuk dan mengental.","Masukkan telur rebus hingga meresap."]
+    },
+    {
+      nama: "Soto Kudus",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.qBUf4wuLdKAj7f-arS1LbQHaFP?pid=Api&P=0&h=180",
+      bahan: ["Daging ayam","Air","Bumbu soto (kunyit, jahe, bawang)","Tauge, kucai"],
+      langkah: ["Rebus ayam hingga matang.","Tumis bumbu, tuang ke kaldu.","Sajikan dengan suwiran ayam, tauge, dan kucai."]
+    },
+    {
+      nama: "Tahu Gimbal",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.oWto6vf1hNJLp2Hv4InbpAHaEL?pid=Api&P=0&h=180",
+      bahan: ["Tahu goreng","Lontong","Kol","Udang goreng","Bumbu kacang"],
+      langkah: ["Campur semua bahan lalu siram bumbu kacang yang dihaluskan."]
+    },
+    {
+      nama: "Es Dawet Ayu",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.-k4kmhhuc-NZht_84JSY8wHaE8?pid=Api&P=0&h=180",
+      bahan: ["Cendol","Santan","Gula merah cair","Es"],
+      langkah: ["Susun cendol, tuang gula merah dan santan, tambahkan es."]
+    },
+    {
+      nama: "Mie Ongklok",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.9WYvOhz9ijR5j4fSEXyBNwHaFP?pid=Api&P=0&h=180",
+      bahan: ["Mie kuning","Kol","Kuah kental (bawang putih, merica, kanji)"],
+      langkah: ["Rebus mie dan kol.","Masak kuah kental, sajikan dengan mie."]
+    },
+    {
+      nama: "Nasi Liwet Solo",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.ucCLtMAmj0unAfBNgVoKQgHaFj?pid=Api&P=0&h=180",
+      bahan: ["Beras","Santan","Daun salam","Serai"],
+      langkah: ["Masak beras dengan santan dan daun salam, sajikan hangat."]
+    },
+    {
+      nama: "Sate Klathak",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.6Kq_h0ypB-Y12YnkyxmKewHaFP?pid=Api&P=0&h=180",
+      bahan: ["Daging kambing","Garam, lada","Jeruji besi untuk tusuk"],
+      langkah: ["Bumbui daging, tusuk, panggang di atas arang, sajikan dengan kuah."]
+    },
+    {
+      nama: "Mangut Lele",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.PiymDVkKzZbCSLTwUjv7mwHaEc?pid=Api&P=0&h=180",
+      bahan: ["Lele goreng","Santan","Bumbu cabai & kunyit"],
+      langkah: ["Tumis bumbu, masukkan santan dan lele goreng, masak hingga meresap."]
+    },
+    {
+      nama: "Sambal Tumpang",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.-Ff3JKM25nYshSy54Vty_AHaEK?pid=Api&P=0&h=180",
+      bahan: ["Tempe bosok/fermentasi","Santan","Bumbu halus"],
+      langkah: ["Tumis bumbu, masukkan tempe bosok dan santan, masak hingga mengental."]
+    },
+    {
+      nama: "Garang Asem",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.CajtW_lQdIDoJnZBsDuEbgHaEK?pid=Api&P=0&h=180",
+      bahan: ["Ayam","Daun pisang","Belimbing wuluh","Bumbu halus"],
+      langkah: ["Campur bahan di daun pisang, bungkus, kukus hingga matang."]
+    },
+    {
+      nama: "Wingko Babat",
+      gambar: "https://tse2.mm.bing.net/th/id/OIP.Atq8ES5v_TYl1CDf0kzNzQHaE6?pid=Api&P=0&h=180",
+      bahan: ["Kelapa parut","Tepung ketan","Gula","Santan"],
+      langkah: ["Campur bahan, cetak, panggang hingga kecokelatan."]
+    },
+    {
+      nama: "Laksa Jepara",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.B5G2j2QAyIr0IDVEJFQmzAHaEK?pid=Api&P=0&h=180",
+      bahan: ["Bihun","Kuah santan berbumbu","Tahu","Telur"],
+      langkah: ["Masak kuah santan dengan bumbu, sajikan dengan bihun dan pelengkap."]
+    },
+    {
+      nama: "Nasi Grombyang",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.NrMgXdxzurYVCta1fl8WagHaEg?pid=Api&P=0&h=180",
+      bahan: ["Daging sapi + jeroan","Bumbu kuah","Nasi putih"],
+      langkah: ["Rebus daging, masak bumbu halus, sajikan nasi dengan kuah banyak."]
+    },
+    {
+      nama: "Opor Ayam Kuning",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.HYI_DRMPWh7H1FYjpw8tgAHaE6?pid=Api&P=0&h=180",
+      bahan: ["Ayam","Santan","Bumbu halus kunyit, kemiri, ketumbar"],
+      langkah: ["Tumis bumbu, masukkan ayam, tuang santan, masak hingga empuk."]
+    },
+    {
+      nama: "Lumpia Semarang",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.mJ1gqphYgdgl4gtvuzM_7gHaFi?pid=Api&P=0&h=180",
+      bahan: ["Kulit lumpia","Isian rebung + ayam/udang","Saus kental"],
+      langkah: ["Tumis isian, isi kulit lumpia, goreng hingga renyah, sajikan dengan saus."]
+    }
+  ],
+
+  "Jawa Timur": [
+    {
+      nama: "Rawon",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.TjiZFBJczUT754okAcH_iAHaEj?pid=Api&P=0&h=180",
+      bahan: ["Daging sapi","Kluwek","Bumbu halus (bawang, kemiri, jahe)","Serai","Daun jeruk"],
+      langkah: ["Tumis bumbu + kluwek hingga harum.","Masukkan daging, tambahkan air, masak hingga empuk.","Sajikan dengan tauge, telur asin, dan sambal."]
+    },
+    {
+      nama: "Soto Lamongan",
+      gambar: "https://tse3.mm.bing.net/th/id/OIP.0y7jHoVNKDNQeF7MBSq_iAHaE9?pid=Api&P=0&h=180",
+      bahan: ["Ayam","Air kaldu","Bumbu halus (kunyit, kemiri, bawang)","Kecap, koya"],
+      langkah: ["Rebus ayam sampai empuk.","Tumis bumbu, tuang ke kaldu.","Sajikan dengan koya dan pelengkap."]
+    },
+    {
+      nama: "Pecel Madiun",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.ZnyFHdob4yY7TrSEvywZlwHaGm?pid=Api&P=0&h=180",
+      bahan: ["Sayuran rebus","Bumbu kacang (kacang, cabai, bawang, kencur)"],
+      langkah: ["Haluskan bumbu kacang, encerkan dengan air hangat.","Sirami sayur rebus dengan bumbu."]
+    },
+    {
+      nama: "Rujak Cingur",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.VBOyJ0WnHLZfEQgeiKmSbgHaGE?pid=Api&P=0&h=180",
+      bahan: ["Cingur","Sayuran rebus","Lontong","Bumbu petis + kacang"],
+      langkah: ["Ulek bumbu hingga halus.","Campurkan cingur, sayuran, lontong, aduk rata."]
+    },
+    {
+      nama: "Lontong Balap",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.LuDecpiNbkPYyZPGF2gZhAHaEK?pid=Api&P=0&h=180",
+      bahan: ["Lontong","Tauge","Tahu goreng","Lentho","Kuah bawang"],
+      langkah: ["Susun lontong dan pelengkap, siram kuah panas, beri kecap & bawang goreng."]
+    },
+    {
+      nama: "Tahu Tek",
+      gambar: "https://tse2.mm.bing.net/th/id/OIP.zP3TCxemwRcvKfiA87ZvGQHaFP?pid=Api&P=0&h=180",
+      bahan: ["Tahu","Telur","Lontong","Kentang goreng","Bumbu petis kacang"],
+      langkah: ["Campur bahan, siram dengan bumbu petis kacang yang dihaluskan."]
+    },
+    {
+      nama: "Nasi Krawu",
+      gambar: "https://i2.wp.com/resepkoki.id/wp-content/uploads/2018/08/Resep-Nasi-Krawu.jpg?fit=1500%2C2000&ssl=1",
+      bahan: ["Nasi","Daging suwir","Serundeng","Sambal petis"],
+      langkah: ["Masak daging, suwir, sajikan dengan serundeng dan sambal petis."]
+    },
+    {
+      nama: "Ayam Lodho",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.0nONUAHaUsTlUU83UzfuyQHaFP?pid=Api&P=0&h=180",
+      bahan: ["Ayam bakar setengah matang","Santan","Bumbu (kunyit, jahe, lengkuas)"],
+      langkah: ["Masukkan ayam ke kuah santan berbumbu, masak hingga bumbu meresap."]
+    },
+    {
+      nama: "Lodeh Kikil",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.qBvH29WieAYU69mN9WWxWwHaD4?pid=Api&P=0&h=180",
+      bahan: ["Kikil","Santan","Bumbu halus","Tempe"],
+      langkah: ["Rebus kikil hingga empuk, masak dengan santan dan bumbu hingga meresap."]
+    },
+    {
+      nama: "Bakso Malang",
+      gambar: "https://tse2.mm.bing.net/th/id/OIP.fJbiV0sk1wxzK3tyGaLTjQHaE8?pid=Api&P=0&h=180",
+      bahan: ["Bakso","Mie","Kuah kaldu","Tahu bakso","Bawang goreng"],
+      langkah: ["Didihkan kuah kaldu, masukkan bakso dan pelengkap, sajikan hangat."]
+    },
+    {
+      nama: "Lontong Kupang",
+      gambar: "https://tse2.mm.bing.net/th/id/OIP.-p9COrRgfdrG7cJMKj9OQwHaEK?pid=Api&P=0&h=180",
+      bahan: ["Kupang","Lontong","Petis","Bawang goreng"],
+      langkah: ["Rebus kupang dengan bumbu, sajikan bersama lontong dan petis."]
+    },
+    {
+      nama: "Nasi Goreng Jancuk",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.JgBGIxqm7YBHy7HiXMmz2AHaE6?pid=Api&P=0&h=180",
+      bahan: ["Nasi","Udang","Telur","Cabai rawit","Bawang putih","Kecap"],
+      langkah: ["Tumis bumbu pedas, masukkan udang & telur, tambahkan nasi, aduk rata."]
+    },
+    {
+      nama: "Kare Ayam (Jatim)",
+      gambar: "https://tse1.mm.bing.net/th/id/OIP.RpzIvEH2KBpBqAsIiFNKeQHaEK?pid=Api&P=0&h=180",
+      bahan: ["Ayam","Santan","Bumbu kari (kunyit, ketumbar, kemiri)"],
+      langkah: ["Tumis bumbu kari, masukkan ayam, tuang santan, masak hingga matang."]
+    },
+    {
+      nama: "Kupang Lontong (variasi)",
+      gambar: "https://tse2.mm.bing.net/th/id/OIP.-p9COrRgfdrG7cJMKj9OQwHaEK?pid=Api&P=0&h=180",
+      bahan: ["Kupang","Lontong","Petis","Jeruk nipis"],
+      langkah: ["Sajikan kupang dengan lontong, petis, dan jeruk nipis segar."]
+    },
+    {
+      nama: "Pecel Nasi (Jatim)",
+      gambar: "https://tse4.mm.bing.net/th/id/OIP.ZnyFHdob4yY7TrSEvywZlwHaGm?pid=Api&P=0&h=180",
+      bahan: ["Nasi","Sayur rebus","Bumbu kacang"],
+      langkah: ["Siapkan nasi, tata sayur, siram bumbu kacang."]
+    }
+  ]
+};
+
+function escapeHtml(text) {
+  if (text === null || text === undefined) return '';
+  return String(text)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'",'&#039;');
+}
+
+function safeGetRegion(key) {
+  if (dataResep[key]) return key;
+  const found = Object.keys(dataResep).find(k => k.toLowerCase() === String(key).toLowerCase());
+  return found || null;
+}
+
+function tampilkanResep(daerah) {
+  const regionKey = safeGetRegion(daerah);
+  const daftar = document.getElementById('daftar-resep');
+  const detail = document.getElementById('detail-resep');
+
+  if (!daftar) return console.error('#daftar-resep element tidak ditemukan');
+  daftar.innerHTML = '';
+  if (detail) { detail.classList.add('hidden'); detail.innerHTML = ''; }
+
+  if (!regionKey) {
+    daftar.innerHTML = `<div class="info-box"><p>Daerah "${escapeHtml(daerah)}" tidak ditemukan.</p></div>`;
+    return;
+  }
+
+  const list = dataResep[regionKey];
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+
+  list.forEach((r, idx) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const imgSrc = r.gambar && String(r.gambar).trim() ? r.gambar.trim() : 'img/placeholder.jpg';
+
+    card.innerHTML = `
+      <div class="card-media">
+        <img src="${imgSrc}" alt="${escapeHtml(r.nama)}" onerror="this.src='img/placeholder.jpg'">
+      </div>
+      <div class="card-body">
+        <h3>${escapeHtml(r.nama)}</h3>
+        <button class="btn-small" onclick="tampilkanDetail('${regionKey}', ${idx})">Lihat Resep</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  daftar.appendChild(grid);
+}
+
+function tampilkanDetail(daerah, index) {
+  const regionKey = safeGetRegion(daerah);
+  const detail = document.getElementById('detail-resep');
+  if (!detail) return console.error('#detail-resep element tidak ditemukan');
+  if (!regionKey || !dataResep[regionKey] || !dataResep[regionKey][index]) {
+    detail.innerHTML = '<div class="info-box"><p>Resep tidak ditemukan.</p></div>';
+    detail.classList.remove('hidden');
+    return;
+  }
+
+  const r = dataResep[regionKey][index];
+  const imgSrc = r.gambar && String(r.gambar).trim() ? r.gambar.trim() : 'img/placeholder.jpg';
+  const bahanHTML = Array.isArray(r.bahan) ? r.bahan.map(b => `<li>${escapeHtml(b)}</li>`).join('') : `<li>${escapeHtml(r.bahan||'')}</li>`;
+  const langkahHTML = Array.isArray(r.langkah) ? r.langkah.map(s => `<li>${escapeHtml(s)}</li>`).join('') : `<li>${escapeHtml(r.langkah||'')}</li>`;
+
+  detail.innerHTML = `
+    <div class="detail-header">
+      <button class="btn-small" onclick="kembaliKeDaftar()">← Kembali</button>
+      <h2>${escapeHtml(r.nama)}</h2>
+    </div>
+
+    <div class="detail-media">
+      <img src="${imgSrc}" alt="${escapeHtml(r.nama)}" onerror="this.src='img/placeholder.jpg'">
+    </div>
+
+    <div class="detail-body">
+      <h3>Bahan</h3>
+      <ul>${bahanHTML}</ul>
+
+      <h3>Langkah</h3>
+      <ol>${langkahHTML}</ol>
+    </div>
+  `;
+  detail.classList.remove('hidden');
+
+  detail.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function kembaliKeDaftar() {
+  const detail = document.getElementById('detail-resep');
+  if (detail) {
+    detail.classList.add('hidden');
+    detail.innerHTML = '';
+    document.getElementById('daftar-resep').scrollIntoView({behavior:'smooth'});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+});
+</script>
+
+</body>
+</html>
